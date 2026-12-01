@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-4">
+  <div class="row g-4">
+    <div class="col-lg-5">
+      <div class="card card-body shadow-sm">
+        <h1 class="h3 page-title">People register</h1>
+        <p class="page-subtitle">Only administrators can see this page. Add a person only when they have agreed to the record.</p>
+        <div class="alert alert-light border small">For safety, do not enter a raw NIN, fingerprint, face image, or any other biometric information. If identity is checked, enter only the authorised verification reference.</div>
+        <form method="post">
+          <label class="form-label">Person's full name</label>
+          <input class="form-control mb-2" name="full_name" required maxlength="120" autocomplete="off">
+          <label class="form-label">Age</label>
+          <input class="form-control mb-2" name="age" type="number" min="0" max="120" required>
+          <label class="form-label">Organisation or community <span class="text-muted">(optional)</span></label>
+          <input class="form-control mb-2" name="organisation" maxlength="160" autocomplete="off">
+          <label class="form-label">Identity check status</label>
+          <select class="form-select mb-2" name="verification_status"><option>Pending</option><option>Verified</option><option>Rejected</option></select>
+          <label class="form-label">Verification reference <span class="text-muted">(optional)</span></label>
+          <input class="form-control mb-2" name="verification_reference" maxlength="120" autocomplete="off" placeholder="Verification reference only — never a raw NIN">
+          <div class="form-check mb-3"><input class="form-check-input" type="checkbox" id="consent_confirmed" name="consent_confirmed" required><label class="form-check-label" for="consent_confirmed">I confirm this person consented to this restricted record and identity check.</label></div>
+          <button class="btn btn-primary px-4">Save person</button>
+        </form>
+      </div>
+    </div>
+    <div class="col-lg-7">
+      <div class="alert alert-warning small"><strong>Keep this private:</strong> Do not copy this list to WhatsApp, social media, or public maps. GuardianLink records each view and new record.</div>
+      <div class="card shadow-sm"><div class="card-header"><h2 class="h5 mb-0">People waiting for or completing review</h2></div>
+        <div class="table-responsive"><table class="table table-sm align-middle mb-0"><thead class="table-light"><tr><th>Name</th><th>Age</th><th>Organisation</th><th>Identity status</th><th>Reference</th><th>Added</th></tr></thead>
+          <tbody>{% for person in people %}<tr><td>{{ person.full_name }}</td><td>{{ person.age }}</td><td>{{ person.organisation or '—' }}</td><td><span class="badge {% if person.verification_status == 'Verified' %}bg-success{% elif person.verification_status == 'Rejected' %}bg-danger{% else %}bg-secondary{% endif %}">{{ person.verification_status }}</span></td><td class="font-monospace small">{{ person.verification_reference or '—' }}</td><td>{{ person.created_at.strftime('%d %b %Y') }}</td></tr>{% else %}<tr><td colspan="6" class="text-center text-muted py-4">No consented people have been registered yet.</td></tr>{% endfor %}</tbody>
+        </table></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

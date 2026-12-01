@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: guardianlink-ng
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    healthCheckPath: /health
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATA_ENCRYPTION_KEY        # encrypts face pictures + MFA secrets. Never change it later.
+        generateValue: true
+      - key: PRODUCTION                 # turns on Secure cookies, HSTS and mandatory MFA
+        value: "1"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: guardianlink-db
+          property: connectionString
+      - key: BOOTSTRAP_ADMIN_EMAIL
+        sync: false
+      - key: BOOTSTRAP_ADMIN_PASSWORD
+        sync: false
+      - key: TERMII_API_KEY             # optional: real SMS alerts
+        sync: false
+      - key: TERMII_SENDER_ID
+        sync: false
+
+databases:
+  - name: guardianlink-db
+    databaseName: guardianlink
+    user: guardianlink

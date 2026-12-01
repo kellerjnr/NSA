@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="col-md-7 mx-auto">
+  <h1 class="h3">Create citizen account</h1>
+  <form method="post" class="card card-body">
+    <label>Full name</label><input class="form-control mb-2" name="full_name" required maxlength="120" autocomplete="name">
+    <label>Age</label><input class="form-control mb-2" name="age" type="number" min="0" max="120" required>
+    <label>Organisation / community <span class="text-muted">(optional)</span></label><input class="form-control mb-2" name="organisation" maxlength="160">
+    <label>Email</label><input class="form-control mb-2" name="email" type="email" required autocomplete="email">
+    <label>Password (at least 8 characters)</label><input class="form-control mb-2" name="password" type="password" minlength="8" required autocomplete="new-password">
+    <label>Trusted contact phone number <span class="text-muted">(optional)</span></label><input class="form-control mb-2" name="trusted_contact" inputmode="tel">
+    <label>NINAuth verification reference <span class="text-muted">(optional)</span></label><input class="form-control mb-2" name="verification_reference" maxlength="120" placeholder="Verification reference only — never your raw NIN" autocomplete="off">
+    <div class="alert alert-secondary small">Your name, age, organisation, and identity-verification status are visible only to GuardianLink administrators for account review. Do not enter a raw NIN, fingerprint, or face image here.</div>
+    <div class="form-check mb-3"><input class="form-check-input" type="checkbox" name="registry_consent" id="registry_consent" required><label class="form-check-label" for="registry_consent">I consent to this restricted admin review record.</label></div>
+    <button class="btn btn-primary">Create account</button>
+  </form>
+</div>
+{% endblock %}

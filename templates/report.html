@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="col-lg-8 mx-auto">
+  <h1 class="h3">Submit an incident report</h1>
+  <form method="post" enctype="multipart/form-data" class="card card-body">
+    <label>Incident type</label>
+    <select class="form-select mb-2" id="incident_type" name="incident_type" required onchange="toggleMissingFields()">
+      {% for t in incident_types %}<option>{{t}}</option>{% endfor %}
+    </select>
+    <label>Description</label>
+    <textarea class="form-control mb-2" name="description" minlength="15" required placeholder="Describe only the facts you know. Do not include unnecessary private details."></textarea>
+    <label>Area/location name</label>
+    <input class="form-control mb-2" name="location_name" placeholder="e.g. Wuse 2, Abuja">
+    <div class="row"><div class="col"><label>Latitude</label><input class="form-control mb-2" id="latitude" name="latitude" required></div><div class="col"><label>Longitude</label><input class="form-control mb-2" id="longitude" name="longitude" required></div></div>
+    <button type="button" class="btn btn-outline-secondary mb-2" onclick="useLocation()">Use my current location</button>
+
+    <section id="missing-person-fields" class="border rounded p-3 mb-3 d-none">
+      <h2 class="h5">Missing-person details</h2>
+      <p class="small text-muted">These details are restricted to authorised responders. This report does not start a drone, camera, or automatic face search.</p>
+      <div class="row"><div class="col-md-7"><label>Person's name</label><input class="form-control mb-2 missing-required" name="person_name"></div><div class="col-md-5"><label>Approximate age</label><input class="form-control mb-2" name="approximate_age" placeholder="e.g. 17"></div></div>
+      <label>Clothing or identifying description</label><textarea class="form-control mb-2 missing-required" name="clothing_or_description" placeholder="Clothing, physical description, or safe identifying details"></textarea>
+      <label>When was the person last seen?</label><input class="form-control mb-2 missing-required" name="last_seen_at" placeholder="e.g. 25 Nov 2026, around 6:30 PM">
+      <div class="row"><div class="col-md-6"><label>Family contact name</label><input class="form-control mb-2 missing-required" name="family_contact_name"></div><div class="col-md-6"><label>Family contact phone</label><input class="form-control mb-2 missing-required" name="family_contact_phone" inputmode="tel"></div></div>
+      <div class="form-check"><input class="form-check-input missing-required" type="checkbox" name="missing_person_consent" id="missing_person_consent"><label class="form-check-label" for="missing_person_consent">I confirm that I may share these details with authorised responders for this missing-person case.</label></div>
+    </section>
+
+    <label>Evidence (optional: image, PDF, or audio; max 5 MB)</label><input class="form-control mb-2" type="file" name="evidence">
+    <div class="form-check mb-3"><input class="form-check-input" type="checkbox" name="anonymous" id="anonymous"><label class="form-check-label" for="anonymous">Keep my identity hidden from responder list where possible</label></div>
+    <button class="btn btn-danger">Submit securely</button>
+  </form>
+</div>
+<script>
+function useLocation(){navigator.geolocation.getCurrentPosition(p=>{latitude.value=p.coords.latitude;longitude.value=p.coords.longitude},()=>alert('Allow location access or enter coordinates manually.'))}
+function toggleMissingFields(){const active=incident_type.value==='Missing person';document.getElementById('missing-person-fields').classList.toggle('d-none',!active);document.querySelectorAll('.missing-required').forEach(el=>el.required=active)}
+toggleMissingFields();
+</script>
+{% endblock %}

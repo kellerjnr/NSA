@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="col-lg-8 mx-auto py-4">
+  <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+    <div><h1 class="h3">{{ brief.title }}</h1><p class="text-muted mb-0">Restricted to authorised responders. Verify every sighting with a human.</p></div>
+    <a class="btn btn-outline-secondary" href="{{ url_for('responder') }}">Back to cases</a>
+  </div>
+  <div class="alert alert-danger"><strong>Immediate risk?</strong> Use 112 or the appropriate authorised emergency channel. Do not publish this case on a public map or social media.</div>
+  <dl class="row card card-body">
+    <dt class="col-sm-4">Person</dt><dd class="col-sm-8">{{ brief.identity }}</dd>
+    <dt class="col-sm-4">Last seen</dt><dd class="col-sm-8">{{ brief.last_seen }}</dd>
+    <dt class="col-sm-4">Description</dt><dd class="col-sm-8">{{ brief.description }}</dd>
+    <dt class="col-sm-4">Family contact</dt><dd class="col-sm-8">{{ brief.family_contact }}</dd>
+  </dl>
+  <div class="card card-body"><h2 class="h5">Safe coordination steps</h2><ol class="mb-0">{% for step in brief.next_steps %}<li class="mb-2">{{ step }}</li>{% endfor %}</ol></div>
+</div>
+{% endblock %}

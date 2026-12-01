@@ -1,0 +1,287 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root {
+    --bg-dark: #10233f;
+    --bg-darker: #f4f7fb;
+    --bg-card: #ffffff;
+    --border-subtle: #d7e0ec;
+    --border-accent: #2563eb;
+    --accent-cyan: #0f766e;
+    --accent-blue: #2563eb;
+    --accent-red: #dc2626;
+    --text-primary: #172033;
+    --text-secondary: #526176;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #f4f7fb;
+    color: var(--text-primary);
+    min-height: 100vh;
+}
+
+code, pre, .font-monospace {
+    font-family: 'JetBrains Mono', monospace !important;
+}
+
+/* --- Top Navigation Bar --- */
+.navbar-tactical {
+    background-color: #10233f;
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.navbar-tactical .navbar-brand {
+    color: var(--text-primary);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.navbar-tactical .nav-link {
+    color: var(--text-secondary);
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: color 0.2s ease;
+}
+
+.navbar-tactical .nav-link:hover,
+.navbar-tactical .nav-link.active {
+    color: #8ee6dc;
+}
+
+/* --- Clear, readable page content --- */
+main { padding: 1.5rem 0 2.5rem; }
+
+h1, h2, h3, h4, h5, h6 { color: #172033; }
+.text-muted { color: #5b687b !important; }
+
+.card,
+.card-tactical {
+    background: #ffffff;
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(28, 48, 79, 0.08);
+    color: var(--text-primary);
+}
+
+.card-header,
+.card-tactical .card-header {
+    background: #f8fafc;
+    color: #172033;
+    border-bottom: 1px solid var(--border-subtle);
+    font-weight: 700;
+}
+
+label, .form-label {
+    color: #26364d;
+    font-weight: 650;
+    margin-bottom: 0.4rem;
+}
+
+.form-text, .form-help {
+    color: #5b687b;
+    font-size: 0.9rem;
+}
+
+/* --- Global Cards & Panels --- */
+.card-tactical {
+    background: var(--bg-card);
+}
+
+.card-tactical .card-header {
+    background: #f8fafc;
+}
+
+/* --- High-Priority Hero Banner --- */
+.hero-tactical {
+    background: linear-gradient(135deg, #10233f 0%, #1e3a5f 100%);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 4.5rem 0 3.5rem;
+}
+
+.hero-tactical h1, .hero-tactical h2, .hero-tactical h3,
+.hero-tactical p, .hero-tactical .lead { color: #ffffff; }
+
+/* --- Inputs & Interactive Fields --- */
+.form-control, .form-select {
+    background-color: #ffffff !important;
+    border: 1px solid #aebdce !important;
+    color: #172033 !important;
+    border-radius: 8px;
+    padding: 0.65rem 0.85rem;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--accent-blue) !important;
+    box-shadow: 0 0 0 0.22rem rgba(37, 99, 235, 0.15) !important;
+}
+
+.form-control::placeholder {
+    color: #6b7788 !important;
+    opacity: 1;
+}
+
+.form-select option { color: #172033; background: #ffffff; }
+
+/* --- Buttons --- */
+.btn-tactical {
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.2s ease-in-out;
+}
+
+.btn-tactical:hover {
+    background: #1d4ed8;
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(13, 202, 240, 0.35);
+}
+
+.btn-tactical-danger {
+    background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+    color: #fff;
+    border: none;
+    font-weight: 600;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+}
+
+.btn-tactical-danger:hover {
+    background: linear-gradient(135deg, #f87171 0%, #dc2626 100%);
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+/* --- Tables --- */
+.table-tactical {
+    --bs-table-bg: #ffffff;
+    --bs-table-color: #172033;
+    border-color: var(--border-subtle);
+}
+
+.table-tactical thead th {
+    background-color: #f1f5f9;
+    color: #334155;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.table-tactical tbody td {
+    border-bottom: 1px solid rgba(74, 98, 133, 0.15);
+    font-size: 0.9rem;
+    vertical-align: middle;
+}
+
+.table { --bs-table-color: #172033; }
+.table thead th { color: #24344d; }
+.alert { border-radius: 10px; }
+.alert-warning { color: #694b00; background: #fff7d6; border-color: #f3d47c; }
+.alert-danger { color: #8a1f1f; background: #fff0f0; border-color: #f1b8b8; }
+
+.page-title { font-weight: 750; letter-spacing: -0.02em; }
+.page-subtitle { color: #5b687b; max-width: 720px; }
+
+/* --- Status Badges --- */
+.badge-verified { background: rgba(34, 197, 94, 0.15); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.4); }
+.badge-progress { background: rgba(234, 179, 8, 0.15); color: #facc15; border: 1px solid rgba(234, 179, 8, 0.4); }
+.badge-urgent   { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); }
+.badge-resolved { background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.4); }
+
+/* ==========================================================
+   MOBILE RESPONSIVENESS & TOUCH OPTIMIZATION (< 768px)
+   ========================================================== */
+@media (max-width: 767.98px) {
+    /* Prevent accidental side-scrolling */
+    html, body {
+        overflow-x: hidden;
+        width: 100%;
+    }
+
+    /* Padding adjustments for phone viewports */
+    .container {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+
+    /* Hero section scaling */
+    .hero-tactical {
+        padding: 2.5rem 0 2rem !important;
+        text-align: left;
+    }
+
+    .hero-tactical h1 {
+        font-size: 1.85rem !important;
+        line-height: 1.25;
+    }
+
+    .hero-tactical .lead {
+        font-size: 0.95rem !important;
+    }
+
+    /* Action buttons fill width on phones */
+    .hero-tactical .d-flex.flex-wrap.gap-2 .btn,
+    .btn-lg {
+        width: 100%;
+        margin-bottom: 0.5rem;
+        padding: 0.75rem 1rem !important;
+        font-size: 0.95rem !important;
+    }
+
+    /* Navbar mobile menu polish */
+    .navbar-tactical .navbar-collapse {
+        background: #10233f;
+        border: 1px solid var(--border-subtle);
+        border-radius: 10px;
+        padding: 1rem;
+        margin-top: 0.75rem;
+    }
+
+    .navbar-tactical .navbar-nav .nav-link {
+        padding: 0.65rem 0.5rem;
+        border-bottom: 1px solid rgba(74, 98, 133, 0.15);
+    }
+
+    /* Card & panel mobile adjustments */
+    .card-tactical {
+        border-radius: 10px;
+        margin-bottom: 1rem;
+    }
+
+    .card-tactical .card-body {
+        padding: 1.1rem !important;
+    }
+
+    /* Tables scroll smoothly instead of breaking layout */
+    .table-responsive {
+        border: 0;
+        margin-bottom: 0;
+    }
+
+    .text-white{
+        color: white;
+    }
+    
+    .table-tactical td, 
+    .table-tactical th {
+        white-space: nowrap;
+        font-size: 0.8rem;
+    }
+
+    /* Map containers fit mobile height cleanly */
+    #map, #commander-map {
+        min-height: 380px !important;
+        height: 55vh !important;
+    }
+
+    /* Touch targets: ease typing on mobile touchscreens */
+    .form-control, .form-select {
+        font-size: 16px !important; /* Prevents iOS auto-zoom on input focus */
+        padding: 0.75rem 0.85rem !important;
+    }
+}
